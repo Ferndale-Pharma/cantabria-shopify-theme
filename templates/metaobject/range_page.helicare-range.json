@@ -197,10 +197,10 @@
         "button_Gy8FBp"
       ],
       "settings": {
-        "image": "shopify://shop_images/CL-WEB-0002_-_Heliocare_Brand_Page_-_SpringModelImage.jpg",
+        "image": "shopify://shop_images/FERN-IMG-00168_CantabriaLabs_Blog_WinterDamageSkinBarrier.jpg",
         "height": "adapt",
         "desktop_image_width": "medium",
-        "layout": "image_first",
+        "layout": "text_first",
         "desktop_content_position": "middle",
         "desktop_content_alignment": "center",
         "content_layout": "no-overlap",
@@ -478,6 +478,7 @@
         "h3 {color: #000;}"
       ],
       "settings": {
+        "anchor_id": "",
         "title": "Fernblock is clinically proven to:",
         "heading_size": "h2",
         "richtext": "",
@@ -486,6 +487,7 @@
         "image_ratio": "square",
         "columns_desktop": 3,
         "column_alignment": "center",
+        "column_link_style": "text",
         "background_style": "none",
         "button_label": "",
         "button_link": "",
@@ -576,6 +578,7 @@
       ],
       "name": "Image with text HTML",
       "settings": {
+        "anchor_id": "",
         "image": "shopify://shop_images/acnimat-grey.jpg",
         "height": "adapt",
         "desktop_image_width": "medium",
