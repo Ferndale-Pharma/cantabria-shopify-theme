@@ -117,6 +117,7 @@
         "column_wdaTUi",
         "column_KUxPkz"
       ],
+      "disabled": true,
       "custom_css": [
         "h3 {font-weight: 700;}"
       ],
