@@ -31,7 +31,7 @@
         "heading_TbPwtW": {
           "type": "heading",
           "settings": {
-            "heading": "<strong>Give the Gift of Healthy Skin this Black Friday and Festive Season</strong>",
+            "heading": "<strong>Give the Gift of Healthy Skin this Festive Season</strong>",
             "heading_size": "h1"
           }
         },
@@ -94,7 +94,7 @@
         "text_cj7xzX": {
           "type": "text",
           "settings": {
-            "text": "<p><strong>Create more reasons for patients to purchase through your pharmacy this Black Friday and Holiday season with this limited-edition Cantabria Labs promotion featuring fantastic festive packing and added-value complimentary skincare.</strong></p>"
+            "text": "<p><strong>Create more reasons for patients to purchase through your pharmacy this Holiday season with this limited-edition Cantabria Labs promotion featuring fantastic festive packing and added-value complimentary skincare.</strong></p>"
           }
         }
       },
@@ -156,6 +156,7 @@
         "column_jrpQax",
         "column_PTfrFy"
       ],
+      "disabled": true,
       "custom_css": [
         "@media screen and (min-width: 750px) {.multicolumn-card__image-wrapper {width: 60%; margin-left: auto; margin-right: auto; }}",
         ".button--primary {max-width: 80%; min-width: 50%; margin: 4rem auto 4rem;}"
@@ -231,6 +232,7 @@
         "button_bBqb4e",
         "text_MytyFc"
       ],
+      "disabled": true,
       "custom_css": [
         "h3 {color: #000;}",
         "li {list-style: none;}",
@@ -334,6 +336,7 @@
         "heading_CUeVhH",
         "text_JnCMjP"
       ],
+      "disabled": true,
       "name": "t:sections.rich-text.presets.name",
       "settings": {
         "desktop_content_position": "center",
@@ -377,6 +380,7 @@
         "text_GKVTfP",
         "button_YXKT6h"
       ],
+      "disabled": true,
       "name": "Image with text HTML",
       "settings": {
         "anchor_id": "",
@@ -431,6 +435,7 @@
         "column_BWUac9",
         "column_BM7Vgz"
       ],
+      "disabled": true,
       "custom_css": [
         "@media screen and (min-width: 750px) {.multicolumn-card__image-wrapper {width: 60%; margin-left: auto; margin-right: auto; }}"
       ],
@@ -529,6 +534,7 @@
         "heading_WjnA6k",
         "text_d38Mk3"
       ],
+      "disabled": true,
       "name": "t:sections.rich-text.presets.name",
       "settings": {
         "desktop_content_position": "center",
@@ -572,6 +578,7 @@
         "text_xyeTU6",
         "button_GFheai"
       ],
+      "disabled": true,
       "name": "Image with text HTML",
       "settings": {
         "anchor_id": "",
@@ -636,6 +643,7 @@
         "column_gKwqGV",
         "column_7FUzE3"
       ],
+      "disabled": true,
       "custom_css": [
         "@media screen and (min-width: 750px) {.multicolumn-card__image-wrapper {width: 60%; margin-left: auto; margin-right: auto; }}"
       ],
@@ -682,6 +690,7 @@
         "heading_rQNtHQ",
         "text_WLgnLd"
       ],
+      "disabled": true,
       "name": "t:sections.rich-text.presets.name",
       "settings": {
         "desktop_content_position": "center",
@@ -725,6 +734,7 @@
         "text_H8ta4E",
         "button_8XHCa4"
       ],
+      "disabled": true,
       "name": "Image with text HTML",
       "settings": {
         "anchor_id": "",
@@ -779,6 +789,7 @@
         "column_pDE9UQ",
         "column_ExzVpK"
       ],
+      "disabled": true,
       "custom_css": [
         "@media screen and (min-width: 750px) {.multicolumn-card__image-wrapper {width: 60%; margin-left: auto; margin-right: auto; }}"
       ],
@@ -852,7 +863,7 @@
       "settings": {
         "title": "More Than Just Promotions",
         "heading_size": "h2",
-        "richtext": "<p><strong>Supporting you and your pharmacy&nbsp;</strong></p><p>We're here to help you make the most of the post-summer skin correction opportunity and support stronger, longer-term customer relationships.&nbsp;</p>",
+        "richtext": "<p><strong>Supporting you and your pharmacy&nbsp;</strong></p><p>We're here to help you make the most of the festive season and support stronger, longer-term customer relationships.&nbsp;</p>",
         "narrow_text": true,
         "image_width": "third",
         "image_ratio": "adapt",
@@ -875,14 +886,14 @@
         "heading_yFA9Pj": {
           "type": "heading",
           "settings": {
-            "heading": "Supporting your Black Friday & Festive Retail Strategy",
+            "heading": "Supporting your Festive Retail Strategy",
             "heading_size": "h2"
           }
         },
         "text_Q8aBVH": {
           "type": "text",
           "settings": {
-            "text": "<p>Speak to your Business Development Manager about our Cantabria Labs' Black Friday promotions, recommended stock levels and how to make the most of this year’s gifting opportunities.&nbsp;</p>"
+            "text": "<p>Speak to your Business Development Manager about our Cantabria Labs' festive promotions, recommended stock levels and how to make the most of this year’s gifting opportunities.&nbsp;</p>"
           }
         }
       },
