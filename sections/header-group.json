@@ -14,20 +14,6 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
-        "announcement_xknnKy": {
-          "type": "announcement",
-          "settings": {
-            "text": "BLACK FRIDAY SALE IS LIVE - UP TO 30% OFF SITEWIDE - SHOP NOW",
-            "link": "shopify://collections/promotions"
-          }
-        },
-        "announcement_bEigCT": {
-          "type": "announcement",
-          "settings": {
-            "text": "Receive a FREE ENDOCARE RADIANCE C Ferulic Serum Gel (SRP £54.99) With All Orders over £75",
-            "link": "shopify://collections/promotions"
-          }
-        },
         "announcement_H6wiei": {
           "type": "announcement",
           "settings": {
@@ -44,8 +30,6 @@
         }
       },
       "block_order": [
-        "announcement_xknnKy",
-        "announcement_bEigCT",
         "announcement_H6wiei",
         "announcement_dP3e9T"
       ],
