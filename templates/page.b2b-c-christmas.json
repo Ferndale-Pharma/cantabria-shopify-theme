@@ -31,14 +31,14 @@
         "heading_dWbqi3": {
           "type": "heading",
           "settings": {
-            "heading": "<strong>Give the Gift of Healthy Skin this Black Friday and Festive Season</strong>",
+            "heading": "<strong>Give the Gift of Healthy Skin this Festive Season</strong>",
             "heading_size": "h1"
           }
         },
         "text_DhrG8x": {
           "type": "text",
           "settings": {
-            "text": "Create more reasons for patients to purchase through your clinic this holiday season, with <strong>Cantabria Labs' Black Friday promotions</strong> in festive packaging and added-value complimentary skincare.",
+            "text": "Create more reasons for patients to purchase through your clinic this holiday season, with <strong>Cantabria Labs' promotions</strong> in festive packaging and added-value complimentary skincare.",
             "text_style": "body"
           }
         },
@@ -110,6 +110,7 @@
         "text_cm8Rm4",
         "button_EpUpUy"
       ],
+      "disabled": true,
       "custom_css": [
         "p {color: #fff;}"
       ],
@@ -617,9 +618,9 @@
       "name": "Multicolumn HTML",
       "settings": {
         "anchor_id": "packs",
-        "title": "Give the Gift of Healthy Skin - Our Black Friday Promotion",
+        "title": "Give the Gift of Healthy Skin - Our Festive Promotion",
         "heading_size": "h2",
-        "richtext": "<p>Stock up ahead of Black Friday and receive complimentary, <strong>ready-to-gift skincare packs </strong>to reward your patients throughout the festive season.</p>",
+        "richtext": "<p>Stock up and receive complimentary, <strong>ready-to-gift skincare packs </strong>to reward your patients throughout the festive season.</p>",
         "narrow_text": true,
         "image_width": "full",
         "image_ratio": "adapt",
@@ -642,14 +643,14 @@
         "heading_TQRXrK": {
           "type": "heading",
           "settings": {
-            "heading": "Supporting your Black Friday & Festive Retail Strategy",
+            "heading": "Supporting your Festive Retail Strategy",
             "heading_size": "h2"
           }
         },
         "text_kLQep6": {
           "type": "text",
           "settings": {
-            "text": "<p>Maximise your Black Friday and festive retail opportunities with exclusive Cantabria Labs offers, from limited-edition ALLSKIN | MED treatment plans to our Give the Gift of Healthy Skin promotion, designed to drive sales, reward patients and deliver added value.</p><p><strong>Speak to your Clinic Development Manager </strong>about our Black Friday and festive promotions, recommended stock levels and the tools available to help you maximise your seasonal retail opportunities.</p>"
+            "text": "<p>Maximise your festive retail opportunities with exclusive Cantabria Labs offers, from limited-edition ALLSKIN | MED treatment plans to our Give the Gift of Healthy Skin promotion, designed to drive sales, reward patients and deliver added value.</p><p><strong>Speak to your Clinic Development Manager </strong>about our festive promotions, recommended stock levels and the tools available to help you maximise your seasonal retail opportunities.</p>"
           }
         }
       },
