@@ -331,6 +331,21 @@
         "padding_top": 40,
         "padding_bottom": 52
       }
+    },
+    "1796653979dc6cb71f": {
+      "type": "apps",
+      "blocks": {
+        "promap_rp_storelocator_page_block_3eABRP": {
+          "type": "shopify://apps/promap-rp/blocks/storelocator-page-block/acff8fd9-34cc-4a4d-98ed-d7fdb5d3605f",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "promap_rp_storelocator_page_block_3eABRP"
+      ],
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
@@ -341,6 +356,7 @@
     "image_banner_WXcyQc",
     "related-products",
     "1725375417ea1f4d2f",
-    "newsletter_VckrPM"
+    "newsletter_VckrPM",
+    "1796653979dc6cb71f"
   ]
 }
