@@ -419,7 +419,7 @@
         "text_aiTEkH": {
           "type": "text",
           "settings": {
-            "text": "<p><span style=\"white-space: nowrap;\">ALLSKIN | MED</span> hair formulations feature Wharton Gel Complex®, a patented technology rich in growth factors, hyaluronic acid and glycosaminoglycans. It is designed to help care for the scalp environment and the follicle, for stronger, healthier-looking hair. It features in the professional Anti-Hair Loss &amp; Redensifying Booster (1.5%) and the complementary Lotion (1%).</p>\n\n<p style=\"font-size:15px;line-height:1.6;margin-top:24px;\">In a clinical evaluation involving 16 patients, the professional Redensifying Booster used alongside microneedling demonstrated, after 90 days:<sup>4</sup></p>\n<ul style=\"list-style:none;margin:16px 0;padding:0;display:flex;flex-wrap:wrap;gap:12px;\">\n<li style=\"flex:1 1 140px;background:#ffffff;padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;\">\n<span style=\"font-family:var(--font-heading-family);font-weight:700;font-size:40px;line-height:1.1;letter-spacing:.6px;color:#165c7d;\">79%</span><span style=\"font-size:15px;line-height:1.4;\">reduction in hair loss</span>\n</li>\n<li style=\"flex:1 1 140px;background:#ffffff;padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;\">\n<span style=\"font-family:var(--font-heading-family);font-weight:700;font-size:40px;line-height:1.1;letter-spacing:.6px;color:#165c7d;\">67%</span><span style=\"font-size:15px;line-height:1.4;\">increase in hair thickness</span>\n</li>\n<li style=\"flex:1 1 140px;background:#ffffff;padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;\">\n<span style=\"font-family:var(--font-heading-family);font-weight:700;font-size:40px;line-height:1.1;letter-spacing:.6px;color:#165c7d;\">9%</span><span style=\"font-size:15px;line-height:1.4;\">increase in hair density</span>\n</li>\n</ul>\n<p style=\"font-size:13px;line-height:1.6;letter-spacing:.4px;\">Results relate to the professional Booster and microneedling protocol, not the standalone at-home Hair Regeneration Plan.</p>",
+            "text": "<p><span style=\"white-space: nowrap;\">ALLSKIN | MED</span> hair formulations feature <strong>Wharton Gel Complex®</strong>, a patented technology rich in growth factors, hyaluronic acid and glycosaminoglycans. It is designed to help care for the scalp environment and the follicle, for stronger, healthier-looking hair. It features in the professional Anti-Hair Loss &amp; Redensifying Booster (1.5%) and the complementary Lotion (1%).</p>\n\n<p style=\"font-size:15px;line-height:1.6;margin-top:24px;\">In a clinical evaluation involving 16 patients, the professional Redensifying Booster used alongside microneedling demonstrated, after 90 days:<sup>4</sup></p>\n<ul style=\"list-style:none;margin:16px 0;padding:0;display:flex;flex-wrap:wrap;gap:12px;\">\n<li style=\"flex:1 1 140px;background:#ffffff;padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;\">\n<span style=\"font-family:var(--font-heading-family);font-weight:700;font-size:40px;line-height:1.1;letter-spacing:.6px;color:#165c7d;\">79%</span><span style=\"font-size:15px;line-height:1.4;\">reduction in hair loss</span>\n</li>\n<li style=\"flex:1 1 140px;background:#ffffff;padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;\">\n<span style=\"font-family:var(--font-heading-family);font-weight:700;font-size:40px;line-height:1.1;letter-spacing:.6px;color:#165c7d;\">67%</span><span style=\"font-size:15px;line-height:1.4;\">increase in hair thickness</span>\n</li>\n<li style=\"flex:1 1 140px;background:#ffffff;padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;\">\n<span style=\"font-family:var(--font-heading-family);font-weight:700;font-size:40px;line-height:1.1;letter-spacing:.6px;color:#165c7d;\">9%</span><span style=\"font-size:15px;line-height:1.4;\">increase in hair density</span>\n</li>\n</ul>\n<p style=\"font-size:13px;line-height:1.6;letter-spacing:.4px;\">Results relate to the professional Booster and microneedling protocol, not the standalone at-home Hair Regeneration Plan.</p>",
             "text_style": "body"
           }
         }
@@ -508,7 +508,7 @@
         "caption_VWAPyz": {
           "type": "caption",
           "settings": {
-            "caption": "Discover Advanced Hair & Scalp Care",
+            "caption": "Discover Your Nearest Clinic",
             "text_style": "caption-with-letter-spacing",
             "text_size": "medium"
           }
@@ -516,23 +516,23 @@
         "heading_qBzPyn": {
           "type": "heading",
           "settings": {
-            "heading": "When Science Meets Experience.",
+            "heading": "Expert Care for Your Hair & Scalp",
             "heading_size": "h2"
           }
         },
         "text_njBKJb": {
           "type": "text",
           "settings": {
-            "text": "<p>ALLSKIN | MED combines patented growth factor technology, targeted homecare and professional treatment protocols to support healthier scalps and fuller-looking hair.</p>",
+            "text": "<p>Find an ALLSKIN | MED clinic near you and discover personalised hair and scalp care, combining patented growth factor technology, targeted homecare and professional treatments to support a healthier scalp and fuller-looking hair.</p>",
             "text_style": "body"
           }
         },
         "button_YYUn4g": {
           "type": "button",
           "settings": {
-            "button_label": "Explore ALLSKIN | MED",
-            "button_link": "shopify://metaobjects/range_page/allskin-med",
-            "button_style_secondary": false
+            "button_label": "Find ALLSKIN | MED clinic",
+            "button_link": "shopify://pages/find-a-stockist",
+            "button_style_secondary": true
           }
         }
       },
@@ -612,7 +612,7 @@
           "settings": {
             "heading": "References",
             "icon": "question_mark",
-            "row_content": "<ol><li>Muñoz O, Vaño S. Measurement of the effectiveness of ALLSKIN | MED Redensifying Booster in 16 male and female patients using microneedling (1.5mm), across four sessions spaced four weeks apart. Data on file. Referenced in the ALLSKIN | MED Marketing & Campaign Plan, February 2026.</li></ol>",
+            "row_content": "<ol><li>Chen S, Xie X, Zhang G, Zhang Y. Comorbidities in androgenetic alopecia: a comprehensive review. <em>Dermatol Ther (Heidelb).</em> 2022;12(10):2233–2247. doi:10.1007/s13555-022-00799-7&nbsp;</li><li>Rebora A. Telogen effluvium: a comprehensive review. <em>Clin Cosmet Investig Dermatol.</em> 2019;12:583–590. doi:10.2147/CCID.S200471&nbsp;</li><li>Devjani S, Ezemma O, Kelley KJ, Stratton E, Senna M. Androgenetic alopecia: therapy update. <em>Drugs.</em> 2023;83:701–715. doi:10.1007/s40265-023-01880-x&nbsp;</li><li>Munoz O, Vano S. Measurement of the effectiveness of ASM Redensifying Booster in 16 ADA (at least level 1) male and female patients combined with microneedling 1.5mm; 4 sessions 4 weeks apart. POSTER CILAD ESTUDIO PILOTO CON LOCIÓN TÓPICA DE GLICOSAMINOGLICANOS, 2022.</li></ol>",
             "page": ""
           }
         }
