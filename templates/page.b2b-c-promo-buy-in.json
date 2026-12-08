@@ -37,17 +37,24 @@
         "text_wHjAki": {
           "type": "text",
           "settings": {
-            "text": "<strong>Trade buy-in: 11 December – 22 January</strong>&nbsp;<strong>Customer promotion: 25 January – 5 February</strong>&nbsp;",
+            "text": "<strong>Trade buy-in: 11 December – 22 January</strong>",
+            "text_style": "body"
+          }
+        },
+        "text_iBcyqh": {
+          "type": "text",
+          "settings": {
+            "text": "<strong>Customer promotion: 25 January – 5 February</strong>&nbsp;",
             "text_style": "body"
           }
         },
         "buttons_bgHwda": {
           "type": "buttons",
           "settings": {
-            "button_label_1": "Button label",
-            "button_link_1": "",
+            "button_label_1": "Register your interest",
+            "button_link_1": "#contact",
             "button_style_secondary_1": false,
-            "button_label_2": "Button label",
+            "button_label_2": "",
             "button_link_2": "",
             "button_style_secondary_2": false
           }
@@ -57,6 +64,7 @@
         "text_FhxXM3",
         "heading_btiJgp",
         "text_wHjAki",
+        "text_iBcyqh",
         "buttons_bgHwda"
       ],
       "name": "Image Banner v2",
@@ -64,7 +72,7 @@
         "image_overlay_opacity": 0,
         "image_height": "medium",
         "desktop_content_position": "middle-left",
-        "show_text_box": true,
+        "show_text_box": false,
         "desktop_content_alignment": "left",
         "color_scheme": "",
         "image_behavior": "none",
@@ -72,10 +80,94 @@
         "show_text_below": true,
         "is_heading": false
       }
+    },
+    "multicolumn_accordion_GQ9a6h": {
+      "type": "multicolumn-accordion",
+      "blocks": {
+        "column_WJwca3": {
+          "type": "column",
+          "settings": {
+            "title": "20% off ALLSKIN | MED Barrier",
+            "text": "<p>Products include: Barrier Defence Emulsion, Barrier Recovery Cream.</p>",
+            "hidden_text": "<p>A stronger skin barrier can help manage the underlying inflammation and irritation that follow the controlled dermal trauma of rejuvenation treatments, which supports skin repair and recovery. These products pair naturally with the Collagen Activation Barrier+ Treatment Plan.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_7EEPBN": {
+          "type": "column",
+          "settings": {
+            "title": "20% off ENDOCARE Hydration & Radiance",
+            "text": "<p>Products include: ENDOCARE Hyaluboost Serum, Hyaluboost Gel Cream, Niacinal Serum.</p>",
+            "hidden_text": "<p>The ENDOCARE Age Barrier range combines hyaluronic acid, niacinamide and our patented EDAFENCE® technology to keep the skin barrier hydrated, resilient and comfortable. It fits naturally into a home-care routine after in-clinic treatments.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_WJwca3",
+        "column_7EEPBN"
+      ],
+      "name": "Multicolumn with accordion",
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "title_alignment": "center",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 2,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "read_more_label": "Read more",
+        "read_less_label": "Read less",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "rich_text_nWqTyL": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_YgUqg9": {
+          "type": "heading",
+          "settings": {
+            "heading": "Register your interest",
+            "heading_size": "h2"
+          }
+        },
+        "text_wYfrDH": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_YgUqg9",
+        "text_wYfrDH"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "is_heading": false,
+        "padding_top": 64,
+        "padding_bottom": 0,
+        "container_id": ""
+      }
     }
   },
   "order": [
     "main",
-    "image_banner_separate_qnm7Ez"
+    "image_banner_separate_qnm7Ez",
+    "multicolumn_accordion_GQ9a6h",
+    "rich_text_nWqTyL"
   ]
 }
