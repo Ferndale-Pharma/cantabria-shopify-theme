@@ -162,12 +162,23 @@
         "padding_bottom": 0,
         "container_id": ""
       }
+    },
+    "custom_liquid_88jihg": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<script type=\"text/javascript\" src=\"https://form.jotform.com/jsform/263063175770357\"></script>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
     "main",
     "image_banner_separate_qnm7Ez",
     "multicolumn_accordion_GQ9a6h",
-    "rich_text_nWqTyL"
+    "rich_text_nWqTyL",
+    "custom_liquid_88jihg"
   ]
 }
