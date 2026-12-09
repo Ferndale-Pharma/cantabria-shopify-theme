@@ -140,6 +140,81 @@
         "padding_bottom": 64
       }
     },
+    "cl_routine_GqHKQJ": {
+      "type": "cl-routine",
+      "name": "CL Routine",
+      "settings": {
+        "title": "The complete regime for sensitive & reactive skin",
+        "heading_size": "h2",
+        "description": "",
+        "regime_metafield": "custom.primary_regime",
+        "columns_desktop": 4,
+        "color_scheme": "",
+        "image_height": 70,
+        "show_badges": false,
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "quick_add": "standard",
+        "show_learn_more": true,
+        "learn_more_label": "Learn more about this regime",
+        "stockist_match": "metafield",
+        "stockist_metafield": "custom.range",
+        "stockist_value": "ALLSKIN | MED",
+        "stockist_label": "Find a Clinic",
+        "stockist_link": "#clinic-finder",
+        "columns_mobile": "1",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "rich_text_trgBAc": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_HNMiNA": {
+          "type": "heading",
+          "settings": {
+            "heading": "Find an ALLSKIN | MED Clinic",
+            "heading_size": "h2"
+          }
+        },
+        "text_MDgUAp": {
+          "type": "text",
+          "settings": {
+            "text": "<p>To find your nearest ALLSKIN | MED clinic, enter your location and select ALLSKIN | MED from the brand filters below.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_HNMiNA",
+        "text_MDgUAp"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "is_heading": false,
+        "padding_top": 64,
+        "padding_bottom": 0,
+        "container_id": ""
+      }
+    },
+    "1796806547bb7aa392": {
+      "type": "apps",
+      "blocks": {
+        "promap_rp_storelocator_page_block_UMRJVU": {
+          "type": "shopify://apps/promap-rp/blocks/storelocator-page-block/acff8fd9-34cc-4a4d-98ed-d7fdb5d3605f",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "promap_rp_storelocator_page_block_UMRJVU"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
     "1725440000dbba4c0d": {
       "type": "apps",
       "blocks": {
@@ -232,6 +307,9 @@
   },
   "order": [
     "main",
+    "cl_routine_GqHKQJ",
+    "rich_text_trgBAc",
+    "1796806547bb7aa392",
     "1725440000dbba4c0d",
     "related-products",
     "1725375417ea1f4d2f",
