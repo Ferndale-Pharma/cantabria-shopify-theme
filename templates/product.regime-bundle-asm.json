@@ -243,6 +243,9 @@
       "block_order": [
         "judge_me_reviews_review_widget_D8HWxR"
       ],
+      "custom_css": [
+        ".shopify-app-block{margin-top:64px;}"
+      ],
       "settings": {
         "include_margins": true
       }
