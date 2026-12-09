@@ -1,0 +1,991 @@
+{%- comment -%}
+  CL Routine – a product page regime, built on CL Featured collection.
+  Same stylesheets, wrapper classes, slider-component and cl-card-product card,
+  plus a step bar (name + AM/PM timing) and an optional product choice per step.
+
+  The product's regime metafield points to a "Regime" metaobject (name, optional heading,
+  ordered list of "Routine step" entries). If the product has no regime selected, or the regime
+  has no steps, the section outputs nothing.
+{%- endcomment -%}
+
+{%- liquid
+  assign metafield_parts = section.settings.regime_metafield | strip | split: '.'
+  assign mf_namespace = metafield_parts[0]
+  assign mf_key = metafield_parts[1]
+
+  # The product points to its primary Regime (a product can be a step in several regimes,
+  # but its own page shows only this one). The Regime holds the ordered steps.
+  assign regime = blank
+  if product and mf_namespace != blank and mf_key != blank
+    assign regime = product.metafields[mf_namespace][mf_key].value
+  endif
+
+  assign step_count = 0
+  if regime != blank
+    for step in regime.steps.value
+      # An empty list field is nil on the storefront: the size filter turns nil into 0 safely
+      assign n_variants = step.variants.value | size
+      assign n_products = step.products.value | size
+      if n_variants > 0 or n_products > 0 or step.custom_title.value != blank
+        assign step_count = step_count | plus: 1
+      endif
+    endfor
+  endif
+-%}
+
+{%- if regime != blank and step_count > 0 -%}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+
+{%- unless section.settings.quick_add == 'none' -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}
+
+{%- if section.settings.quick_add == 'standard' -%}
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* Every image box the same, shorter height so the whole routine fits on screen */
+  .section-{{ section.id }}-padding .cl-routine__option .card,
+  .section-{{ section.id }}-padding .cl-routine__option .card__inner {
+    --ratio-percent: {{ section.settings.image_height }}% !important;
+  }
+
+  {%- unless section.settings.show_badges %}
+    /* Hide the New / sale / sold out badges on this section's product images only */
+    .section-{{ section.id }}-padding .cl-routine__option .card__inner .card__content,
+    .section-{{ section.id }}-padding .cl-routine__option .card__badge {
+      display: none !important;
+    }
+  {%- endunless %}
+{%- endstyle -%}
+
+{%- liquid
+  assign steps = regime.steps.value
+  assign regime_name = regime.name.value | default: ''
+  assign regime_heading = regime.heading.value
+
+  # "Learn more" button: the regime's landing page field, either a Page reference or a URL
+  assign landing = regime.landing_page.value
+  assign landing_url = landing.url | default: landing
+  assign learn_more_label = regime.landing_page_label.value | default: section.settings.learn_more_label
+
+  # Regime description (e.g. "Use 2–3 evenings per week") wins over the section's own description.
+  assign regime_description = regime.description.value
+  if regime_description != blank
+    assign description = regime_description | escape | newline_to_br
+  else
+    assign description = section.settings.description
+  endif
+
+  assign step_count = 0
+  assign has_choice = false
+  for step in steps
+    # A step's options are its Variants if it has any, otherwise its Products
+    assign option_count = step.variants.value | size
+    if option_count == 0
+      assign option_count = step.products.value | size
+    endif
+    if option_count > 0
+      assign step_count = step_count | plus: 1
+      if option_count > 1
+        assign has_choice = true
+      endif
+    elsif step.custom_title.value != blank
+      assign step_count = step_count | plus: 1
+    endif
+  endfor
+
+  assign page_card_width = settings.page_width | minus: 130 | divided_by: 4
+  capture card_sizes
+    echo '(min-width: ' | append: settings.page_width | append: 'px) ' | append: page_card_width | append: 'px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)'
+  endcapture
+
+  assign columns_desktop = section.settings.columns_desktop
+  assign columns_mobile_int = section.settings.columns_mobile | plus: 0
+
+  assign show_mobile_slider = false
+  if step_count > columns_mobile_int
+    assign show_mobile_slider = true
+  endif
+
+  assign show_desktop_slider = false
+  if step_count > columns_desktop
+    assign show_desktop_slider = true
+  endif
+
+  assign product_title = product.title | default: ''
+  # A heading set on the Regime wins; otherwise the section heading, with [product] and [regime] filled in.
+  if regime_heading != blank
+    assign heading = regime_heading | escape
+  else
+    assign heading = section.settings.title | replace: '[product]', product_title | replace: '[regime]', regime_name
+  endif
+-%}
+
+{%- if step_count > 0 -%}
+  <div class="color-{{ section.settings.color_scheme }} isolate gradient">
+    <cl-routine-align
+      class="collection cl-routine section-{{ section.id }}-padding"
+      id="collection-{{ section.id }}"
+      data-id="{{ section.id }}"
+    >
+      {%- if heading != blank or description != blank -%}
+        <div class="collection__title title-wrapper title-wrapper--no-top-margin page-width{% if show_mobile_slider %} title-wrapper--self-padded-tablet-down{% endif %}{% if show_desktop_slider %} collection__title--desktop-slider{% endif %}">
+          {%- if heading != blank -%}
+            <h2 class="title inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+              {{ heading }}
+            </h2>
+          {%- endif -%}
+          {%- if description != blank -%}
+            <div class="collection__description body rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+              {{ description }}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <slider-component class="slider-mobile-gutter page-width-desktop{% if show_mobile_slider == false %} page-width{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        <ul
+          id="Slider-{{ section.id }}"
+          data-id="{{ section.id }}"
+          class="grid product-grid contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} grid--{{ columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down{% if has_choice %} cl-routine--has-choice{% endif %}{% if show_mobile_slider or show_desktop_slider %} slider{% if show_desktop_slider %} slider--desktop{% endif %}{% if show_mobile_slider %} slider--tablet grid--peek{% endif %}{% endif %}"
+          role="list"
+          aria-label="{{ heading | strip_html | default: 'Routine' | escape }}"
+        >
+          {%- assign skip_card_product_styles = false -%}
+          {%- assign step_number = 0 -%}
+          {%- for step in steps -%}
+            {%- liquid
+              # Options are the step's Variants if it has any (e.g. Level 1 / 2 / 3 of one product),
+              # otherwise its Products.
+              assign uses_variants = false
+              assign option_count = step.variants.value | size
+              if option_count > 0
+                assign uses_variants = true
+                assign step_products = step.variants.value
+              else
+                assign step_products = step.products.value
+                assign option_count = step_products | size
+              endif
+              assign custom_title = step.custom_title.value
+              if option_count == 0 and custom_title == blank
+                continue
+              endif
+              assign step_number = step_number | plus: 1
+
+              # Section setting wins: if the section hides Add to cart, every step hides it.
+              # Otherwise a step can hide it for its own product(s).
+              assign step_quick_add = section.settings.quick_add
+              if step.hide_add_to_cart.value == true
+                assign step_quick_add = 'none'
+              endif
+              assign step_name = step.step_name.value
+              assign timing = step.timing.value
+              assign option_labels = step.option_labels.value
+              assign choice_label = step.choice_label.value | default: 'Choose'
+              assign choice_id = 'RoutineChoice-' | append: section.id | append: '-' | append: step_number
+            -%}
+            <li
+              id="Slide-{{ section.id }}-{{ step_number }}"
+              class="grid__item cl-routine__item{% if show_mobile_slider or show_desktop_slider %} slider__slide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              {% if settings.animations_reveal_on_scroll %}
+                data-cascade
+                style="--animation-order: {{ step_number }};"
+              {% endif %}
+            >
+              <cl-routine-step class="cl-routine__step-wrap">
+                <div class="cl-routine__step-area">
+                <div class="cl-routine__step">
+                  <div class="cl-routine__step-head">
+                    <p class="cl-routine__step-name">
+                      Step {{ step_number }}{% if step_name != blank %}: {{ step_name | escape }}{% endif %}
+                    </p>
+                    {%- if timing != blank -%}
+                      <span class="cl-routine__timing">{{ timing | escape }}</span>
+                    {%- endif -%}
+                  </div>
+
+                  {%- if option_count > 1 -%}
+                    <div class="cl-routine__choice">
+                      <label class="cl-routine__choice-label" for="{{ choice_id }}">{{ choice_label | escape }}</label>
+                      <div class="select">
+                        <select id="{{ choice_id }}" class="select__select" data-routine-choice>
+                          {%- for option_product in step_products -%}
+                            {%- assign option_label = option_labels[forloop.index0] | default: option_product.title -%}
+                            <option value="{{ forloop.index0 }}">{{ option_label | escape }}</option>
+                          {%- endfor -%}
+                        </select>
+                        {% render 'icon-caret' %}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                </div>
+                </div>
+
+                {%- for step_option in step_products -%}
+                  {%- liquid
+                    # For a variant option, the product is its parent product
+                    if uses_variants
+                      assign option_variant = step_option
+                      assign option_product = step_option.product
+                    else
+                      assign option_variant = nil
+                      assign option_product = step_option
+                    endif
+
+                    # Clinic-only products (e.g. ALLSKIN | MED) get a "Find a stockist" button instead of Add to cart.
+                    # Matched by a product metafield (default custom.range), vendor or tag, set in the section settings.
+                    assign is_stockist = false
+                    assign stockist_raw = section.settings.stockist_value | strip
+                    assign stockist_value = stockist_raw | downcase
+                    if stockist_value != blank
+                      if section.settings.stockist_match == 'metafield'
+                        assign range_parts = section.settings.stockist_metafield | strip | split: '.'
+                        if range_parts.size == 2
+                          assign range_value = option_product.metafields[range_parts[0]][range_parts[1]].value
+                          # Works for a single value or a list of values
+                          if range_value != blank and range_value contains stockist_raw
+                            assign is_stockist = true
+                          endif
+                        endif
+                      elsif section.settings.stockist_match == 'tag'
+                        for tag in option_product.tags
+                          assign tag_down = tag | strip | downcase
+                          if tag_down == stockist_value
+                            assign is_stockist = true
+                            break
+                          endif
+                        endfor
+                      else
+                        assign vendor_down = option_product.vendor | downcase
+                        if vendor_down contains stockist_value
+                          assign is_stockist = true
+                        endif
+                      endif
+                    endif
+
+                    assign option_quick_add = step_quick_add
+                    if is_stockist
+                      assign option_quick_add = 'none'
+                    endif
+                  -%}
+                  <div class="cl-routine__option" data-routine-option="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>
+                    {%- if option_variant -%}
+                      {% render 'cl-routine-variant-card',
+                        card_variant: option_variant,
+                        section_id: section.id,
+                        quick_add: option_quick_add
+                      %}
+                    {%- else -%}
+                      {% render 'cl-card-product',
+                        card_product: option_product,
+                        media_aspect_ratio: 'square',
+                        image_shape: 'default',
+                        show_secondary_image: section.settings.show_secondary_image,
+                        show_vendor: section.settings.show_vendor,
+                        show_rating: false,
+                        skip_styles: skip_card_product_styles,
+                        section_id: section.id,
+                        quick_add: option_quick_add
+                      %}
+                    {%- endif -%}
+                    {%- if is_stockist and step_quick_add != 'none' -%}
+                      <div class="cl-routine__stockist">
+                        <a
+                          href="{{ section.settings.stockist_link | default: '/pages/find-a-stockist' }}"
+                          class="button button--full-width button--secondary"
+                          aria-label="{{ section.settings.stockist_label | escape }}: {{ option_product.title | escape }}"
+                        >
+                          {{- section.settings.stockist_label | escape -}}
+                        </a>
+                      </div>
+                    {%- endif -%}
+                  </div>
+                  {%- assign skip_card_product_styles = true -%}
+                {%- endfor -%}
+
+                {%- if option_count == 0 -%}
+                  {%- comment -%}
+                    A product that isn't on Shopify (e.g. Prescription Retinoids): uploaded image, title,
+                    optional subtitle and link. Same card markup as cl-card-product, with no price or button.
+                  {%- endcomment -%}
+                  {%- liquid
+                    assign custom_image = step.custom_image.value
+                    assign custom_subtitle = step.custom_subtitle.value
+                    assign custom_link = step.custom_link.value
+                    assign custom_ratio = 1
+                    assign custom_alt = custom_image.alt | default: custom_title | escape
+                  -%}
+                  <div class="cl-routine__option">
+                    <div class="card-wrapper product-card-wrapper underline-links-hover">
+                      <div
+                        class="card card--{{ settings.card_style }} card--media card--extend-height{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}"
+                        style="--ratio-percent: {{ 1 | divided_by: custom_ratio | times: 100 }}%;"
+                      >
+                        <div
+                          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %} ratio"
+                          style="--ratio-percent: {{ 1 | divided_by: custom_ratio | times: 100 }}%;"
+                        >
+                          <div class="card__media">
+                            <div class="media media--transparent media--hover-effect">
+                              {%- if custom_image -%}
+                                {{
+                                  custom_image
+                                  | image_url: width: 1066
+                                  | image_tag:
+                                    widths: '165, 360, 533, 720, 940, 1066',
+                                    sizes: card_sizes,
+                                    class: 'motion-reduce',
+                                    loading: 'lazy',
+                                    alt: custom_alt
+                                }}
+                              {%- else -%}
+                                {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
+                              {%- endif -%}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="card__content">
+                          <div class="card__information">
+                            <h3 class="card__heading h5" id="title-{{ section.id }}-step-{{ step_number }}">
+                              {%- if custom_link != blank -%}
+                                <a href="{{ custom_link }}" class="full-unstyled-link">
+                              {%- else -%}
+                                <span class="full-unstyled-link">
+                              {%- endif -%}
+                              <div class="h3 product-title">{{ custom_title | escape }}</div>
+                              {%- if custom_subtitle != blank -%}
+                                <span class="product-subtitle">{{ custom_subtitle | escape }}</span>
+                              {%- endif -%}
+                              {%- if custom_link != blank -%}
+                                </a>
+                              {%- else -%}
+                                </span>
+                              {%- endif -%}
+                            </h3>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                {%- endif -%}
+              </cl-routine-step>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if show_mobile_slider or show_desktop_slider -%}
+          <div class="slider-buttons twcss-p-0">
+            <button
+              type="button"
+              class="slider-button slider-button--prev"
+              name="previous"
+              aria-label="{{ 'general.slider.previous_slide' | t }}"
+              aria-controls="Slider-{{ section.id }}"
+            >
+              {% render 'icon-caret' %}
+            </button>
+            <button
+              type="button"
+              class="slider-button slider-button--next"
+              name="next"
+              aria-label="{{ 'general.slider.next_slide' | t }}"
+              aria-controls="Slider-{{ section.id }}"
+            >
+              {% render 'icon-caret' %}
+            </button>
+          </div>
+        {%- endif -%}
+      </slider-component>
+
+      {%- if landing_url != blank and learn_more_label != blank and section.settings.show_learn_more -%}
+        <div class="cl-routine__learn-more page-width">
+          <a href="{{ landing_url }}" class="button">
+            {{- learn_more_label | escape -}}
+          </a>
+        </div>
+      {%- endif -%}
+    </cl-routine-align>
+  </div>
+{%- endif -%}
+{%- endif -%}
+
+{% stylesheet %}
+  /* Only what CL Featured collection doesn't already have: step bar, timing tag, choice dropdown */
+  .cl-routine__item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cl-routine__step-wrap {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  /*
+    The step area is transparent and is made as tall as the tallest step area in the row (by the script below),
+    so images line up. The blue bar inside it is only as tall as its own content.
+  */
+  .cl-routine__step-area {
+    margin-bottom: 1.6rem;
+  }
+
+  .cl-routine__step {
+    background: #f4f8f8;
+  }
+
+  cl-routine-align {
+    display: block;
+  }
+
+  .cl-routine__step-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.8rem;
+    padding: 0.8rem 0.8rem 0.8rem 1.2rem;
+  }
+
+  .cl-routine__step-name {
+    margin: 0;
+    font-family: var(--font-heading-family);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    letter-spacing: 0.06rem;
+    color: #165c7d;
+  }
+
+  .cl-routine__timing {
+    flex: none;
+    padding: 0.3rem 0.8rem;
+    border-radius: 0.3rem;
+    background: #165c7d;
+    color: #ffffff;
+    font-family: var(--font-body-family);
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.2;
+    letter-spacing: 0.1rem;
+    white-space: nowrap;
+  }
+
+  .cl-routine__choice {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0 0.8rem 0.8rem 1.2rem;
+  }
+
+  .cl-routine__choice-label {
+    flex: none;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.06rem;
+    color: rgb(var(--color-foreground));
+  }
+
+  .cl-routine__choice .select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Compact 32px dropdown: shorter than the theme's standard 4.5rem field */
+  .cl-routine .cl-routine__choice .select__select {
+    height: 3.2rem !important;
+    min-height: 3.2rem !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 1.2rem !important;
+    font-size: 1.4rem !important;
+    line-height: 3.2rem !important;
+  }
+
+  .cl-routine__option {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .cl-routine__option[hidden] {
+    display: none;
+  }
+
+  /*
+    Card text always starts right under the image and runs top-down: title, subtitle, price, button.
+    (The theme's card grid centres the text in leftover space, which put titles and prices at different
+    heights depending on whether a card had a button.) Titles and subtitles are given equal heights by
+    the script below, so prices and buttons all land on the same lines.
+  */
+  /* !important because component-card.css loads after these styles and would otherwise win */
+  .cl-routine .cl-routine__option .card-wrapper,
+  .cl-routine .cl-routine__option .card {
+    height: auto !important;
+  }
+
+  .cl-routine .cl-routine__option .card__inner {
+    flex: none !important;
+  }
+
+  .cl-routine .cl-routine__option .card > .card__content {
+    display: block !important;
+    flex-grow: 0 !important;
+  }
+
+  .cl-routine .cl-routine__option .card > .card__content .card__information {
+    padding-top: 1.2rem !important;
+    padding-bottom: 0 !important;
+  }
+
+  .cl-routine .cl-routine__option .card > .card__content .card__information,
+  .cl-routine .cl-routine__option .card > .card__content .card-information {
+    display: block !important;
+    height: auto !important;
+    min-height: 0;
+  }
+
+  .cl-routine .cl-routine__option .card > .card__content .card-information {
+    margin-top: 0.8rem !important;
+  }
+
+  .cl-routine .cl-routine__option .card > .card__content .card-information > *:empty {
+    display: none;
+  }
+
+  /*
+    The theme underlines a card's links whenever the card is hovered. In the routine, hovering the
+    Add to cart button shouldn't underline the product title and subtitle.
+  */
+  @media screen and (min-width: 990px) {
+    .cl-routine .underline-links-hover:has(.quick-add:hover) a {
+      text-decoration: none;
+    }
+  }
+
+  /*
+    The slider hides anything at or past its edges, which clipped the left border of the first card's
+    button. Give the slider 2px of room on each side (padding), and pull it out by the same 2px
+    (negative margin), so nothing is clipped and the cards keep exactly the same size and position.
+  */
+  .cl-routine .slider {
+    width: calc(100% + 4px) !important;
+    max-width: none !important;
+    margin-left: -2px !important;
+    margin-right: -2px !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+
+  @media screen and (max-width: 989px) {
+    .cl-routine .slider {
+      scroll-padding-left: calc(1.5rem + 2px) !important;
+    }
+  }
+
+  /* Same spacing as the Add to cart button, so both kinds of button sit on one line */
+  /* Text and border #121212, to match the Add to Bag button (links otherwise take the theme's link colour) */
+  .cl-routine .cl-routine__stockist .button--secondary,
+  .cl-routine .cl-routine__stockist .button--secondary:hover,
+  .cl-routine .cl-routine__stockist .button--secondary:visited {
+    --color-button-text: 18, 18, 18;
+    color: #121212 !important;
+    text-decoration: none;
+  }
+
+  /* "Learn more about this regime": the theme's primary button, centred under the slider buttons */
+  .cl-routine__learn-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.4rem!important;
+  }
+
+  .cl-routine__learn-more .button {
+    text-decoration: none;
+  }
+
+  .cl-routine .cl-routine__stockist {
+    position: relative;
+    z-index: 1;
+    margin-top: 1.2rem;
+  }
+
+  .cl-routine .cl-routine__option .quick-add {
+    position: relative;
+    margin: 1.2rem 0 0 !important;
+  }
+
+  /* The row of steps grows to fit its tallest card: nothing is clipped and there's no scrolling inside it */
+  .cl-routine .slider,
+  .cl-routine .slider__slide {
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .cl-routine .slider {
+    overflow-y: hidden !important;
+    align-items: stretch;
+  }
+
+  @media screen and (max-width: 749px) {
+    .cl-routine__step-name {
+      font-size: 1.3rem;
+    }
+
+    .cl-routine__choice {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.4rem;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .cl-routine .slider--desktop {
+      scroll-padding-left: 2px !important;
+    }
+
+    .cl-routine .slider--desktop:after {
+      padding-left: 0;
+      margin-left: 0;
+    }
+
+    .cl-routine .slider--desktop .slider__slide:first-child {
+      margin-left: 0;
+      scroll-margin-left: 0;
+    }
+
+    .cl-routine .slider--desktop.grid--3-col-desktop .grid__item {
+      width: calc(33.33% - var(--grid-desktop-horizontal-spacing) * 2 / 3);
+      max-width: calc(33.33% - var(--grid-desktop-horizontal-spacing) * 2 / 3);
+    }
+
+    .cl-routine .slider--desktop.grid--4-col-desktop .grid__item {
+      width: calc(25% - var(--grid-desktop-horizontal-spacing) * 3 / 4);
+      max-width: calc(25% - var(--grid-desktop-horizontal-spacing) * 3 / 4);
+    }
+
+    .cl-routine .slider--desktop.grid--5-col-desktop .grid__item {
+      width: calc(20% - var(--grid-desktop-horizontal-spacing) * 4 / 5);
+      max-width: calc(20% - var(--grid-desktop-horizontal-spacing) * 4 / 5);
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('cl-routine-step')) {
+    customElements.define(
+      'cl-routine-step',
+      class ClRoutineStep extends HTMLElement {
+        connectedCallback() {
+          const select = this.querySelector('[data-routine-choice]');
+          if (!select) return;
+          select.addEventListener('change', () => {
+            this.querySelectorAll('[data-routine-option]').forEach((option) => {
+              option.hidden = option.dataset.routineOption !== select.value;
+            });
+            const align = this.closest('cl-routine-align');
+            if (align) align.schedule();
+          });
+        }
+      }
+    );
+  }
+
+  /*
+    Lines up every card in the routine, whatever the screen width:
+    - the space above each image matches the tallest step bar, while each blue bar stays as tall as its own content
+    - product titles + subtitles all match the tallest, so prices start on one line
+    - so every price, and every button, sits on the same line
+    Re-runs on resize, when fonts load and when a dropdown swaps a product.
+  */
+  if (!customElements.get('cl-routine-align')) {
+    customElements.define(
+      'cl-routine-align',
+      class ClRoutineAlign extends HTMLElement {
+        connectedCallback() {
+          this.frame = null;
+          this.schedule = this.schedule.bind(this);
+          if ('ResizeObserver' in window) {
+            // Only re-align when the width changes, not when our own height adjustments do
+            this.lastWidth = 0;
+            this.observer = new ResizeObserver((entries) => {
+              const width = Math.round(entries[0].contentRect.width);
+              if (width === this.lastWidth) return;
+              this.lastWidth = width;
+              this.schedule();
+            });
+            this.observer.observe(this);
+          } else {
+            window.addEventListener('resize', this.schedule);
+          }
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(this.schedule);
+          window.addEventListener('load', this.schedule, { once: true });
+          this.schedule();
+        }
+
+        disconnectedCallback() {
+          if (this.observer) this.observer.disconnect();
+          window.removeEventListener('resize', this.schedule);
+        }
+
+        schedule() {
+          if (this.frame) return;
+          this.frame = requestAnimationFrame(() => {
+            this.frame = null;
+            this.align();
+          });
+        }
+
+        align() {
+          const bars = Array.from(this.querySelectorAll('.cl-routine__step-area'));
+          const options = Array.from(this.querySelectorAll('.cl-routine__option:not([hidden])'));
+          // The card has a second, hidden heading inside the image area; use the visible one
+          const headings = options.map((o) => o.querySelector('.card > .card__content .card__heading')).filter(Boolean);
+
+          // Reset, then measure natural sizes
+          bars.forEach((el) => (el.style.minHeight = ''));
+          headings.forEach((el) => (el.style.minHeight = ''));
+
+          const tallest = (els) => Math.max(0, ...els.map((el) => el.getBoundingClientRect().height));
+          const barHeight = tallest(bars);
+          const headingHeight = tallest(headings);
+          bars.forEach((el) => (el.style.minHeight = barHeight + 'px'));
+          headings.forEach((el) => (el.style.minHeight = headingHeight + 'px'));
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "CL Routine",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "default": "The complete regime for sensitive & reactive skin",
+      "label": "Heading",
+      "info": "Used when the regime has no heading of its own. [product] becomes the product name, [regime] the regime name."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        { "value": "h2", "label": "t:sections.all.heading_size.options__1.label" },
+        { "value": "h1", "label": "t:sections.all.heading_size.options__2.label" },
+        { "value": "h0", "label": "t:sections.all.heading_size.options__3.label" }
+      ],
+      "default": "h2",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Routine"
+    },
+    {
+      "type": "text",
+      "id": "regime_metafield",
+      "label": "Product primary regime metafield",
+      "default": "custom.primary_regime",
+      "info": "namespace.key of the product metafield that points to its primary Regime – the one shown on its page."
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.featured-collection.settings.columns_desktop.label",
+      "info": "With more steps than this, the routine becomes a slider on desktop."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.all.colors.has_cards_info",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured-collection.settings.header.content"
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 70,
+      "label": "Image height",
+      "info": "As a % of the card's width. 100% is square. Lower values make the routine shorter, so the steps and buttons fit on one screen."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "default": false,
+      "label": "Show badges on product images",
+      "info": "New, sale and sold out badges. Only affects this section."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "t:sections.featured-collection.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "t:sections.featured-collection.settings.show_vendor.label"
+    },
+    {
+      "type": "select",
+      "id": "quick_add",
+      "default": "standard",
+      "label": "Add to cart buttons",
+      "info": "Hide removes every button in this section, whatever each step is set to. Show lets each step hide its own.",
+      "options": [
+        { "value": "standard", "label": "Show" },
+        { "value": "none", "label": "Hide" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Learn more button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_learn_more",
+      "label": "Show Learn more button",
+      "default": true,
+      "info": "Shows when the regime has a landing page set (its Landing page field)."
+    },
+    {
+      "type": "text",
+      "id": "learn_more_label",
+      "label": "Button text",
+      "default": "Learn more about this regime",
+      "info": "A regime's own Landing page button text field overrides this."
+    },
+    {
+      "type": "header",
+      "content": "Find a stockist button"
+    },
+    {
+      "type": "paragraph",
+      "content": "Matching products show this button instead of Add to cart, in the same style. It follows the same Hide settings as Add to cart."
+    },
+    {
+      "type": "select",
+      "id": "stockist_match",
+      "label": "Match products by",
+      "default": "metafield",
+      "options": [
+        { "value": "metafield", "label": "Product metafield" },
+        { "value": "vendor", "label": "Vendor" },
+        { "value": "tag", "label": "Tag" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "stockist_metafield",
+      "label": "Product metafield",
+      "default": "custom.range",
+      "info": "namespace.key. Used when matching by product metafield."
+    },
+    {
+      "type": "text",
+      "id": "stockist_value",
+      "label": "Value to match",
+      "default": "ALLSKIN | MED",
+      "info": "Metafield: must match the value exactly, including capitals and spaces. Vendor: matches if the vendor contains this text. Tag: must match a tag (any capitals). Leave blank to turn the button off."
+    },
+    {
+      "type": "text",
+      "id": "stockist_label",
+      "label": "Button text",
+      "default": "Find a Stockist"
+    },
+    {
+      "type": "url",
+      "id": "stockist_link",
+      "label": "Button link",
+      "info": "Your Find a stockist page. If left empty, links to /pages/find-a-stockist."
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured-collection.settings.header_mobile.content"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "1",
+      "label": "t:sections.featured-collection.settings.columns_mobile.label",
+      "options": [
+        { "value": "1", "label": "t:sections.featured-collection.settings.columns_mobile.options__1.label" },
+        { "value": "2", "label": "t:sections.featured-collection.settings.columns_mobile.options__2.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "CL Routine"
+    }
+  ]
+}
+{% endschema %}
