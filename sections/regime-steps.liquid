@@ -1,0 +1,114 @@
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  .regime-steps__header { text-align: center; margin-bottom: 3.2rem; }
+  .regime-steps__header h2 { margin: 0; color: #165c7d; }
+  .regime-steps__header p { margin: 1.2rem auto 0; max-width: 64rem; }
+  .regime-step { display: flex; flex-direction: column; height: 100%; background: {{ section.settings.card_background }}; }
+  .regime-step__media img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .regime-step__content { display: flex; flex-direction: column; gap: 1.6rem; flex-grow: 1; padding: 2.4rem; }
+  .regime-step__meta { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; }
+  .regime-step__label { font-family: var(--font-heading-family); font-weight: 700; font-size: 1.3rem; letter-spacing: 0.13rem; color: #165c7d; }
+  .regime-step__badge { background: #165c7d; color: #fff; border-radius: 3px; padding: 0.4rem 1rem; font-weight: 700; font-size: 1.3rem; letter-spacing: 0.1rem; white-space: nowrap; }
+  .regime-step__title { margin: 0; }
+  .regime-step__details { margin: 0; padding-top: 1.6rem; border-top: 1px solid rgba(35,31,32,.08); display: flex; flex-direction: column; gap: 1.2rem; }
+  .regime-step__details dt { font-family: var(--font-heading-family); font-weight: 700; font-size: 1.3rem; }
+  .regime-step__details dd { margin: 0.4rem 0 0; }
+  .regime-step__link { margin-top: auto; font-weight: 700; }
+  @media screen and (max-width: 749px) {
+    .regime-steps .slider__slide { width: calc(85% - 0.4rem); }
+    .regime-step__content { padding: 2rem; }
+  }
+{%- endstyle -%}
+
+{%- assign steps = product.metafields.custom.bundle_steps.value -%}
+{%- if steps != blank -%}
+<div class="regime-steps color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding">
+    <div class="regime-steps__header">
+      <h2 class="h2">{{ section.settings.heading }}</h2>
+      {%- assign intro = product.metafields.custom.steps_intro.value | default: section.settings.intro -%}
+      {%- if intro != blank -%}<p>{{ intro }}</p>{%- endif -%}
+    </div>
+
+    <slider-component class="slider-mobile-gutter">
+      <ul class="grid grid--3-col-desktop grid--1-col-tablet-down contains-card slider slider--mobile grid--peek"
+          id="Slider-{{ section.id }}" role="list">
+        {%- for step in steps -%}
+          {%- assign p = step.product.value -%}
+          <li id="Slide-{{ section.id }}-{{ forloop.index }}" class="grid__item slider__slide">
+            <article class="regime-step">
+              <div class="regime-step__media">
+                {%- if step.image != blank -%}
+                  {{ step.image.value | image_url: width: 900 | image_tag: loading: 'lazy', alt: step.title.value, sizes: '(min-width: 750px) 33vw, 85vw' }}
+                {%- elsif p.featured_image -%}
+                  {{ p.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: step.title.value, sizes: '(min-width: 750px) 33vw, 85vw' }}
+                {%- endif -%}
+              </div>
+              <div class="regime-step__content">
+                <div class="regime-step__meta">
+                  <span class="regime-step__label">{{ step.label.value }}</span>
+                  {%- if step.timing != blank -%}<span class="regime-step__badge">{{ step.timing.value }}</span>{%- endif -%}
+                </div>
+                <h3 class="regime-step__title h3">{{ step.title.value }}</h3>
+                {%- if step.description != blank -%}<div class="rte">{{ step.description.value | newline_to_br }}</div>{%- endif -%}
+                <dl class="regime-step__details">
+                  {%- if step.key_ingredients != blank -%}
+                    <div><dt>Key ingredients</dt><dd>{{ step.key_ingredients.value }}</dd></div>
+                  {%- endif -%}
+                  {%- if step.how_to_use != blank -%}
+                    <div><dt>How to use</dt><dd>{{ step.how_to_use.value | newline_to_br }}</dd></div>
+                  {%- endif -%}
+                </dl>
+                {%- if p -%}<a class="regime-step__link link" href="{{ p.url }}">{{ section.settings.link_label }}</a>{%- endif -%}
+              </div>
+            </article>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      {%- if steps.size > 1 -%}
+      <div class="slider-buttons no-js-hidden medium-hide large-up-hide">
+        <button type="button" class="slider-button slider-button--prev" name="previous" aria-label="{{ 'general.slider.previous_slide' | t }}">{% render 'icon-caret' %}</button>
+        <div class="slider-counter caption">
+          <span class="slider-counter--current">1</span>
+          <span aria-hidden="true"> / </span>
+          <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
+          <span class="slider-counter--total">{{ steps.size }}</span>
+        </div>
+        <button type="button" class="slider-button slider-button--next" name="next" aria-label="{{ 'general.slider.next_slide' | t }}">{% render 'icon-caret' %}</button>
+      </div>
+      {%- endif -%}
+    </slider-component>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Your steps",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your steps" },
+    { "type": "text", "id": "intro", "label": "Fallback intro", "info": "Used when the product's Steps intro metafield is empty." },
+    { "type": "text", "id": "link_label", "label": "Product link label", "default": "Full product information →" },
+    { "type": "color", "id": "card_background", "label": "Card background", "default": "#f4f8f8" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top padding", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom padding", "default": 64 }
+  ],
+  "presets": [{ "name": "Your steps" }]
+}
+{% endschema %}
