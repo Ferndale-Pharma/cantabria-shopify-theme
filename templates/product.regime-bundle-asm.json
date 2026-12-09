@@ -152,6 +152,19 @@
         "padding_bottom": 64
       }
     },
+    "regime_steps_3kJibi": {
+      "type": "regime-steps",
+      "name": "Your steps",
+      "settings": {
+        "heading": "Your steps",
+        "intro": "",
+        "link_label": "Full product information →",
+        "card_background": "#f4f8f8",
+        "color_scheme": "",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
     "cl_routine_GqHKQJ": {
       "type": "cl-routine",
       "name": "CL Routine",
@@ -244,7 +257,7 @@
         "judge_me_reviews_review_widget_D8HWxR"
       ],
       "custom_css": [
-        ".shopify-app-block{margin-top:64px;}"
+        ".shopify-app-block {margin-top: 64px;}"
       ],
       "settings": {
         "include_margins": true
@@ -332,6 +345,7 @@
   },
   "order": [
     "main",
+    "regime_steps_3kJibi",
     "cl_routine_GqHKQJ",
     "rich_text_trgBAc",
     "1796806547bb7aa392",
