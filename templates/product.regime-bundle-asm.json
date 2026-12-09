@@ -98,6 +98,7 @@
         },
         "ingredients_tab_4mt9Wd": {
           "type": "ingredients_tab",
+          "disabled": true,
           "settings": {
             "heading": "Ingredients",
             "icon": "none",
