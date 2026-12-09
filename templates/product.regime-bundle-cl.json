@@ -33,7 +33,6 @@
         },
         "joy_loyalty_program_joy_points_calculator_block_3E4En6": {
           "type": "shopify://apps/joy-loyalty-program/blocks/joy-points-calculator-block/555c55c9-9a3d-4fe0-a7a8-2c256984a371",
-          "disabled": true,
           "settings": {
             "points_calculator_alignment": "left"
           }
@@ -47,12 +46,10 @@
         },
         "quantity_selector": {
           "type": "quantity_selector",
-          "disabled": true,
           "settings": {}
         },
         "buy_buttons": {
           "type": "buy_buttons",
-          "disabled": true,
           "settings": {
             "show_dynamic_checkout": false,
             "show_gift_card_recipient": false
@@ -60,6 +57,7 @@
         },
         "external_buy_buttons_zXEL7n": {
           "type": "external_buy_buttons",
+          "disabled": true,
           "settings": {
             "primary_label": "Login to buy",
             "secondary_label": "Find an ALLSKIN | MED Clinic",
@@ -213,6 +211,7 @@
         "heading_HNMiNA",
         "text_MDgUAp"
       ],
+      "disabled": true,
       "name": "t:sections.rich-text.presets.name",
       "settings": {
         "desktop_content_position": "center",
@@ -236,8 +235,58 @@
       "block_order": [
         "promap_rp_storelocator_page_block_UMRJVU"
       ],
+      "disabled": true,
       "settings": {
         "include_margins": true
+      }
+    },
+    "rich_text_wkzmbY": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_FKN9jY": {
+          "type": "heading",
+          "settings": {
+            "heading": "Need advice, support or prefer to buy this regime in person? Find your local skincare professional",
+            "heading_size": "h2"
+          }
+        },
+        "text_LC3G4W": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>"
+          }
+        },
+        "button_7LYkqw": {
+          "type": "button",
+          "settings": {
+            "button_label": "Find a stockist",
+            "button_link": "shopify://pages/find-a-stockist",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_FKN9jY",
+        "text_LC3G4W",
+        "button_7LYkqw"
+      ],
+      "custom_css": [
+        ".button--primary{color:#165c7d;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-fe2caf85-447f-433a-bc45-dfb94474e084",
+        "full_width": true,
+        "is_heading": false,
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "container_id": ""
       }
     },
     "1725440000dbba4c0d": {
@@ -349,6 +398,7 @@
     "cl_routine_GqHKQJ",
     "rich_text_trgBAc",
     "1796806547bb7aa392",
+    "rich_text_wkzmbY",
     "1725440000dbba4c0d",
     "related-products",
     "1725375417ea1f4d2f",
