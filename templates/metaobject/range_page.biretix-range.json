@@ -178,6 +178,7 @@
         "image_ratio": "adapt",
         "columns_desktop": 3,
         "column_alignment": "center",
+        "column_link_style": "text",
         "background_style": "none",
         "button_label": "",
         "button_link": "",
@@ -481,6 +482,7 @@
         "image_ratio": "adapt",
         "columns_desktop": 3,
         "column_alignment": "center",
+        "column_link_style": "text",
         "background_style": "primary",
         "button_label": "",
         "button_link": "",
@@ -542,6 +544,7 @@
         "image_ratio": "adapt",
         "columns_desktop": 3,
         "column_alignment": "center",
+        "column_link_style": "text",
         "background_style": "none",
         "button_label": "",
         "button_link": "",
@@ -879,6 +882,7 @@
         "paragraph_J7GVm8",
         "email_form_WyWGjw"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-2c99df23-144f-4c5b-8d2f-9454cc0070bd",
         "full_width": true,

@@ -115,12 +115,16 @@
         "h3 {color: #000;}"
       ],
       "settings": {
+        "anchor_id": "",
         "title": "{{ page.metafields.custom.section_2_title.value }}",
         "heading_size": "h1",
+        "richtext": "",
+        "narrow_text": false,
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 4,
         "column_alignment": "center",
+        "column_link_style": "text",
         "background_style": "none",
         "button_label": "Try BIRETIX Tri-Active Anti-Blemish Gel",
         "button_link": "#contact",
@@ -367,6 +371,7 @@
         "paragraph_KeVBzg",
         "email_form_J9y9MU"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-2c99df23-144f-4c5b-8d2f-9454cc0070bd",
         "full_width": true,

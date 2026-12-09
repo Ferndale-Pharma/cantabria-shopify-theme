@@ -191,6 +191,7 @@
       ],
       "name": "Multicolumn HTML",
       "settings": {
+        "anchor_id": "",
         "title": "Dry, Sensitive Acne-Prone Skin Regime",
         "heading_size": "h2",
         "richtext": "<p>A supportive skincare regime designed to complement prescription retinoid treatment and help manage the visible and comfort-related side effects often associated with acne medication.</p>",
@@ -199,6 +200,7 @@
         "image_ratio": "adapt",
         "columns_desktop": 4,
         "column_alignment": "center",
+        "column_link_style": "text",
         "background_style": "none",
         "button_label": "",
         "button_link": "",
@@ -290,6 +292,7 @@
         "paragraph_rpRJba",
         "email_form_WnUWfi"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-2c99df23-144f-4c5b-8d2f-9454cc0070bd",
         "full_width": true,

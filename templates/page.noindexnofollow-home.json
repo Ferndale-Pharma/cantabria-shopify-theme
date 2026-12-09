@@ -79,7 +79,8 @@
         "full_width": true,
         "is_heading": true,
         "padding_top": 32,
-        "padding_bottom": 0
+        "padding_bottom": 0,
+        "container_id": ""
       }
     },
     "cl_featured_collection_rx4MFi": {
@@ -198,6 +199,8 @@
       "settings": {
         "title": "Researched and recommended by experts around the world",
         "heading_size": "h2",
+        "richtext": "",
+        "narrow_text": false,
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 2,
@@ -209,7 +212,8 @@
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 36,
+        "container_id": ""
       }
     },
     "rich_text_WD8i97": {
@@ -233,7 +237,8 @@
         "full_width": true,
         "is_heading": false,
         "padding_top": 64,
-        "padding_bottom": 32
+        "padding_bottom": 32,
+        "container_id": ""
       }
     },
     "cl_slideshow_Bdfd6h": {
@@ -411,6 +416,8 @@
       "settings": {
         "title": "Skincare experts trust Cantabria Labs",
         "heading_size": "h2",
+        "richtext": "",
+        "narrow_text": false,
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 3,
@@ -422,7 +429,8 @@
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 64,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "container_id": ""
       }
     },
     "image_with_text_ajEfHF": {
@@ -514,6 +522,8 @@
       "settings": {
         "title": "Our ambassadors",
         "heading_size": "h2",
+        "richtext": "",
+        "narrow_text": false,
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 3,
@@ -525,7 +535,8 @@
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 64,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "container_id": ""
       }
     },
     "multicolumn_NeKPxJ": {
@@ -570,6 +581,8 @@
       "settings": {
         "title": "Why choose Cantabria Labs?",
         "heading_size": "h2",
+        "richtext": "",
+        "narrow_text": false,
         "image_width": "third",
         "image_ratio": "adapt",
         "columns_desktop": 3,
@@ -581,7 +594,8 @@
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 64,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "container_id": ""
       }
     },
     "multicolumn_EPn7gK": {
@@ -629,6 +643,8 @@
       "settings": {
         "title": "Innovation and scientific excellence",
         "heading_size": "h2",
+        "richtext": "",
+        "narrow_text": false,
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 3,
@@ -640,7 +656,8 @@
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 64,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "container_id": ""
       }
     },
     "multicolumn_DNgG9V": {
@@ -718,6 +735,8 @@
       "settings": {
         "title": "As seen in",
         "heading_size": "h2",
+        "richtext": "",
+        "narrow_text": false,
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 6,
@@ -729,7 +748,8 @@
         "columns_mobile": "1",
         "swipe_on_mobile": true,
         "padding_top": 64,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "container_id": ""
       }
     },
     "newsletter_qHy7Hn": {
@@ -758,6 +778,7 @@
         "paragraph_nbh67z",
         "email_form_HHPU7P"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-2c99df23-144f-4c5b-8d2f-9454cc0070bd",
         "full_width": true,

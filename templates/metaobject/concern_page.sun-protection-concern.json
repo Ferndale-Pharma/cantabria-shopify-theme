@@ -737,6 +737,7 @@
         "paragraph_DGgPFD",
         "email_form_MKxHHL"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-2c99df23-144f-4c5b-8d2f-9454cc0070bd",
         "full_width": true,
