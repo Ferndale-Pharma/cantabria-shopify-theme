@@ -139,7 +139,7 @@
                       price_class: 'price--large'
                     -%}
                   </div>
-                  {% unless template.suffix == 'asm' %}
+                  {% unless template.suffix == 'asm' or template.suffix == "regime-bundle-asm" %}
                   <div class="my-points twcss-justify-end twcss-flex twcss-flex-1">
                     <p class="my-points-text">
                       <span id="my-points-value">Earn {{ product.selected_or_first_available_variant.price | divided_by: 10 }} points</span>
