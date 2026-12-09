@@ -33,6 +33,7 @@
         },
         "joy_loyalty_program_joy_points_calculator_block_3E4En6": {
           "type": "shopify://apps/joy-loyalty-program/blocks/joy-points-calculator-block/555c55c9-9a3d-4fe0-a7a8-2c256984a371",
+          "disabled": true,
           "settings": {
             "points_calculator_alignment": "left"
           }
@@ -46,10 +47,12 @@
         },
         "quantity_selector": {
           "type": "quantity_selector",
+          "disabled": true,
           "settings": {}
         },
         "buy_buttons": {
           "type": "buy_buttons",
+          "disabled": true,
           "settings": {
             "show_dynamic_checkout": false,
             "show_gift_card_recipient": false
@@ -197,7 +200,7 @@
         "is_heading": false,
         "padding_top": 64,
         "padding_bottom": 0,
-        "container_id": ""
+        "container_id": "clinic-finder"
       }
     },
     "1796806547bb7aa392": {
