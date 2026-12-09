@@ -1,0 +1,359 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "cl-main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "text_txweDz": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.metafields.custom.size.value }}",
+            "text_style": "body"
+          }
+        },
+        "judge_me_reviews_preview_badge_fmp8CP": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "joy_loyalty_program_joy_points_calculator_block_3E4En6": {
+          "type": "shopify://apps/joy-loyalty-program/blocks/joy-points-calculator-block/555c55c9-9a3d-4fe0-a7a8-2c256984a371",
+          "disabled": true,
+          "settings": {
+            "points_calculator_alignment": "left"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "square"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "disabled": true,
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "disabled": true,
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "external_buy_buttons_zXEL7n": {
+          "type": "external_buy_buttons",
+          "settings": {
+            "primary_label": "Login to buy",
+            "secondary_label": "Find an ALLSKIN | MED Clinic",
+            "clinic_url": "#clinic-finder"
+          }
+        },
+        "bogos_io_free_gift_volume_discount_view_QPyXCw": {
+          "type": "shopify://apps/bogos-io-free-gift/blocks/volume-discount-view/0432bba6-720a-4e95-be5a-b868386f7aa6",
+          "disabled": true,
+          "settings": {
+            "product": ""
+          }
+        },
+        "textarea_6NCbfN": {
+          "type": "textarea",
+          "settings": {
+            "text_area": "<p>{{ product.metafields.custom.form_shortcode.value }}</p>"
+          }
+        },
+        "description_4GfMrB": {
+          "type": "description",
+          "settings": {}
+        },
+        "textarea_jUnP9Y": {
+          "type": "textarea",
+          "settings": {
+            "text_area": "<p>{{ product.metafields.custom.product_offer_text.value }}</p>"
+          }
+        },
+        "collapsible-row-1": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Key information",
+            "icon": "none",
+            "content": "{{ product.metafields.custom.long_description | metafield_tag }}",
+            "page": ""
+          }
+        },
+        "collapsible-row-2": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "How to use",
+            "icon": "none",
+            "content": "{{ product.metafields.custom.how_to_use | metafield_tag }}",
+            "page": ""
+          }
+        },
+        "ingredients_tab_4mt9Wd": {
+          "type": "ingredients_tab",
+          "disabled": true,
+          "settings": {
+            "heading": "Ingredients",
+            "icon": "none",
+            "content": "<h3>Key Ingredients</h3>",
+            "all_ingredients": "<p>{{ product.metafields.custom.all_ingredients | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "text_txweDz",
+        "judge_me_reviews_preview_badge_fmp8CP",
+        "price",
+        "joy_loyalty_program_joy_points_calculator_block_3E4En6",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "external_buy_buttons_zXEL7n",
+        "bogos_io_free_gift_volume_discount_view_QPyXCw",
+        "textarea_6NCbfN",
+        "description_4GfMrB",
+        "textarea_jUnP9Y",
+        "collapsible-row-1",
+        "collapsible-row-2",
+        "ingredients_tab_4mt9Wd"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "small",
+        "constrain_to_viewport": true,
+        "media_fit": "cover",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "image_zoom": "hover",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "padding_top": 32,
+        "padding_bottom": 64
+      }
+    },
+    "regime_steps_3kJibi": {
+      "type": "regime-steps",
+      "name": "Your steps",
+      "settings": {
+        "heading": "Your steps",
+        "intro": "",
+        "link_label": "Full product information →",
+        "card_background": "#f4f8f8",
+        "color_scheme": "",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "cl_routine_GqHKQJ": {
+      "type": "cl-routine",
+      "name": "CL Routine",
+      "settings": {
+        "title": "The complete regime for sensitive & reactive skin",
+        "heading_size": "h2",
+        "description": "",
+        "regime_metafield": "custom.primary_regime",
+        "columns_desktop": 4,
+        "color_scheme": "",
+        "image_height": 70,
+        "show_badges": false,
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "quick_add": "standard",
+        "show_learn_more": true,
+        "learn_more_label": "Learn more about this regime",
+        "stockist_match": "metafield",
+        "stockist_metafield": "custom.range",
+        "stockist_value": "ALLSKIN | MED",
+        "stockist_label": "Find a Clinic",
+        "stockist_link": "#clinic-finder",
+        "columns_mobile": "1",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "rich_text_trgBAc": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_HNMiNA": {
+          "type": "heading",
+          "settings": {
+            "heading": "Find an ALLSKIN | MED Clinic",
+            "heading_size": "h2"
+          }
+        },
+        "text_MDgUAp": {
+          "type": "text",
+          "settings": {
+            "text": "<p>To find your nearest ALLSKIN | MED clinic, enter your location and select ALLSKIN | MED from the brand filters below.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_HNMiNA",
+        "text_MDgUAp"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "is_heading": false,
+        "padding_top": 64,
+        "padding_bottom": 0,
+        "container_id": "clinic-finder"
+      }
+    },
+    "1796806547bb7aa392": {
+      "type": "apps",
+      "blocks": {
+        "promap_rp_storelocator_page_block_UMRJVU": {
+          "type": "shopify://apps/promap-rp/blocks/storelocator-page-block/acff8fd9-34cc-4a4d-98ed-d7fdb5d3605f",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "promap_rp_storelocator_page_block_UMRJVU"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "1725440000dbba4c0d": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_D8HWxR": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_D8HWxR"
+      ],
+      "custom_css": [
+        ".shopify-app-block {margin-top: 64px;}"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "related-products": {
+      "type": "cl-related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "text": "",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "1725375417ea1f4d2f": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "custom_liquid_9RgfFT": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div class=\"rich-text content-container color-scheme-1 gradient rich-text--full-width content-container--full-width\">\n<div class=\"rich-text__wrapper page-width\" style=\"justify-content: left;\"><p style=\"font-size:0.7em; text-align:left; padding-bottom: 64px;\">{{ product.metafields.custom.references.value }}</p>\n</div>\n</div>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "newsletter_VckrPM": {
+      "type": "newsletter",
+      "blocks": {
+        "heading_GMYdP6": {
+          "type": "heading",
+          "settings": {
+            "heading": "Get 10% off your first order",
+            "heading_size": "h1"
+          }
+        },
+        "paragraph_rpRJba": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Join the Cantabria Labs community for exclusive offers, expert advice and skincare guides direct to your inbox.</p>"
+          }
+        },
+        "email_form_WnUWfi": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading_GMYdP6",
+        "paragraph_rpRJba",
+        "email_form_WnUWfi"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-2c99df23-144f-4c5b-8d2f-9454cc0070bd",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "custom_liquid_cnCFVg": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<style>\n  /* ==========================================\n     CANTABRIA LABS - PROMAP FILTERS\n     ========================================== */\n\n  /* Hide ProMap's default tag heading */\n  .scasl-see-more-content\n  > .bh-sl-filters-container.scasl-tag > label {\n    display: none !important;\n  }\n\n  /* Main filter container */\n  #scasl-tag-list-container.cl-filter-flex {\n    display: flex !important;\n    flex-wrap: wrap !important;\n    align-items: center;\n    justify-content: flex-start;\n    column-gap: 16px !important;\n    row-gap: 12px !important;\n    width: 100% !important;\n    max-width: 100%;\n    margin: 0 !important;\n    padding: 0 !important;\n    list-style: none !important;\n    box-sizing: border-box;\n  }\n\n  /* Reset ProMap list items */\n  #scasl-tag-list-container.cl-filter-flex > li {\n    display: flex !important;\n    flex: 0 0 auto;\n    align-items: center;\n    width: auto !important;\n    max-width: none !important;\n    min-width: 0;\n    height: auto !important;\n    float: none !important;\n    clear: none !important;\n    margin: 0 !important;\n    padding: 0 !important;\n    box-sizing: border-box;\n  }\n\n  /* Checkbox labels */\n  #scasl-tag-list-container.cl-filter-flex\n  > li label {\n    display: inline-flex !important;\n    flex: 0 0 auto;\n    align-items: center;\n    gap: 8px;\n    width: auto !important;\n    margin: 0 !important;\n    padding: 0 !important;\n    white-space: nowrap;\n    line-height: 1.5;\n    cursor: pointer;\n  }\n\n  /* Checkbox inputs */\n  #scasl-tag-list-container.cl-filter-flex\n  input[type=\"checkbox\"] {\n    flex-shrink: 0;\n    margin: 0 !important;\n  }\n\n  /* ==========================================\n     BRAND HEADING\n     ========================================== */\n\n  #scasl-tag-list-container.cl-filter-flex::before {\n    content: \"Filter by brand\";\n    display: block;\n    flex: 0 0 100%;\n    width: 100%;\n    margin: 0 0 4px;\n    font-size: 15px;\n    font-weight: 600;\n    line-height: 1.5;\n    color: #333;\n    box-sizing: border-box;\n    pointer-events: none;\n  }\n\n  /* ==========================================\n     RETAILER HEADING\n     ========================================== */\n\n  /*\n    display: contents allows the heading and\n    Skin Clinic checkbox to be separate flex\n    items without changing ProMap's HTML.\n  */\n\n  #scasl-tag-list-container.cl-filter-flex\n  > li.cl-retailer-first {\n    display: contents !important;\n  }\n\n  #scasl-tag-list-container.cl-filter-flex\n  > li.cl-retailer-first::before {\n    content: \"Filter by retailer type\";\n    display: block;\n    flex: 0 0 100%;\n    width: 100%;\n    margin: 8px 0 0;\n    padding-top: 16px;\n    border-top: 1px solid #e5e5e5;\n    font-size: 15px;\n    font-weight: 600;\n    line-height: 1.5;\n    color: #333;\n    box-sizing: border-box;\n    pointer-events: none;\n  }\n\n  /* First retailer checkbox */\n  #scasl-tag-list-container.cl-filter-flex\n  > li.cl-retailer-first > label {\n    display: inline-flex !important;\n    align-items: center;\n    flex: 0 0 auto;\n  }\n\n  /* ==========================================\n     DESKTOP\n     ========================================== */\n\n  @media screen and (min-width: 750px) {\n\n    /* Radius and Unit side by side */\n    .scasl-see-more-content {\n      display: grid !important;\n      grid-template-columns:\n        repeat(2, minmax(0, 1fr));\n      column-gap: 16px;\n      row-gap: 24px;\n      align-items: start;\n    }\n\n    /* Dropdown containers */\n    .scasl-see-more-content > .form-input {\n      width: 100% !important;\n      max-width: none !important;\n      min-width: 0;\n      margin: 0 !important;\n      float: none !important;\n    }\n\n    /* Dropdown fields */\n    .scasl-see-more-content > .form-input select {\n      display: block;\n      width: 100% !important;\n      max-width: 100%;\n      box-sizing: border-box;\n    }\n\n    /* Filters span full width below dropdowns */\n    .scasl-see-more-content\n    > .bh-sl-filters-container.scasl-tag {\n      grid-column: 1 / -1;\n      width: 100% !important;\n      max-width: none !important;\n      min-width: 0;\n      margin: 0 !important;\n      padding: 0 !important;\n      float: none !important;\n    }\n\n    /* Compact desktop filter spacing */\n    #scasl-tag-list-container.cl-filter-flex {\n      column-gap: 16px !important;\n      row-gap: 12px !important;\n    }\n  }\n\n  /* ==========================================\n     MOBILE\n     ========================================== */\n\n  @media screen and (max-width: 749px) {\n\n    #scasl-tag-list-container.cl-filter-flex {\n      flex-direction: column;\n      flex-wrap: nowrap !important;\n      align-items: stretch;\n      column-gap: 0 !important;\n      row-gap: 12px !important;\n    }\n\n    #scasl-tag-list-container.cl-filter-flex\n    > li:not(.cl-retailer-first) {\n      width: 100% !important;\n    }\n\n    #scasl-tag-list-container.cl-filter-flex\n    > li label {\n      white-space: normal !important;\n    }\n\n    #scasl-tag-list-container.cl-filter-flex\n    > li.cl-retailer-first > label {\n      width: 100% !important;\n    }\n  }\n</style>\n\n\n<script>\n/** SLSB-5018: robust Cantabria Labs brand/retailer grouping. */\n(function () {\n  'use strict';\n\n  const KEY = '__clProMapFilters';\n  const SELECTOR = '#scasl-tag-list-container';\n  if (window[KEY]?.cleanup) window[KEY].cleanup();\n\n  const brands = ['ALLSKIN | MED', 'Biretix', 'Endocare', 'Heliocare', 'Neoretin', 'Skin Resist'];\n  const retailers = ['Skin Clinic', 'Pharmacy'];\n  const normalise = value => String(value || '').replace(/\\s+/g, ' ').trim().toLowerCase();\n  const aliases = new Map([[normalise('ALLSKIN MED'), normalise('ALLSKIN | MED')]]);\n  const canonicalName = value => {\n    const name = normalise(value);\n    return aliases.get(name) ?? name;\n  };\n  const brandOrder = new Map(brands.map((name, index) => [normalise(name), index]));\n  const retailerOrder = new Map(retailers.map((name, index) => [normalise(name), index]));\n  const retailerSet = new Set(retailerOrder.keys());\n\n  let list = null;\n  let listObserver = null;\n  let loadObserver = null;\n  let frame = null;\n  let disposed = false;\n\n  function tagName(item) {\n    return canonicalName(item.querySelector('input[name=\"tagsvalue\"]')?.value || '');\n  }\n  function sortKey(name) {\n    if (brandOrder.has(name)) return [0, brandOrder.get(name), name];\n    // Only explicit retailer values may appear beneath the retailer heading.\n    if (!retailerSet.has(name)) return [1, 0, name];\n    return [2, retailerOrder.get(name), name];\n  }\n  function compareItems(a, b) {\n    const aKey = sortKey(tagName(a));\n    const bKey = sortKey(tagName(b));\n    return (aKey[0] - bKey[0]) || (aKey[1] - bKey[1]) || aKey[2].localeCompare(bKey[2]);\n  }\n\n  function organise() {\n    frame = null;\n    if (disposed || !list || !list.isConnected) {\n      if (list && !list.isConnected) {\n        listObserver?.disconnect();\n        listObserver = null;\n        list = null;\n        watchForList();\n      }\n      return;\n    }\n\n    const items = Array.from(list.children).filter(item =>\n      item.tagName === 'LI' && item.querySelector('input[name=\"tagsvalue\"]')\n    );\n    if (!items.length) return;\n\n    const sorted = [...items].sort(compareItems);\n    if (sorted.some((item, index) => item !== items[index])) {\n      listObserver?.disconnect();\n      const fragment = document.createDocumentFragment();\n      sorted.forEach(item => fragment.appendChild(item));\n      list.appendChild(fragment);\n      listObserver?.observe(list, { childList: true });\n    }\n\n    list.classList.add('cl-filter-flex');\n    list.classList.remove('cl-filter-grid');\n    const firstRetailer = sorted.find(item => retailerSet.has(tagName(item)));\n    const currentRetailer = list.querySelector(':scope > li.cl-retailer-first');\n    if (currentRetailer !== firstRetailer) {\n      currentRetailer?.classList.remove('cl-retailer-first');\n      firstRetailer?.classList.add('cl-retailer-first');\n    }\n    list.querySelectorAll(':scope > li.cl-brand-first').forEach(item =>\n      item.classList.remove('cl-brand-first')\n    );\n  }\n\n  function scheduleOrganise() {\n    if (!disposed && frame === null) frame = requestAnimationFrame(organise);\n  }\n  function attach(newList) {\n    if (disposed || newList === list) return;\n    listObserver?.disconnect();\n    list = newList;\n    listObserver = new MutationObserver(scheduleOrganise);\n    listObserver.observe(list, { childList: true });\n    loadObserver?.disconnect();\n    loadObserver = null;\n    scheduleOrganise();\n  }\n  function findList() {\n    const found = !disposed && document.querySelector(SELECTOR);\n    if (!found) return false;\n    attach(found);\n    return true;\n  }\n  function watchForList() {\n    if (disposed || findList() || loadObserver) return;\n    loadObserver = new MutationObserver(() => findList());\n    loadObserver.observe(document.body, { childList: true, subtree: true });\n  }\n  function handleSectionLoad() {\n    listObserver?.disconnect();\n    loadObserver?.disconnect();\n    listObserver = loadObserver = list = null;\n    if (frame !== null) cancelAnimationFrame(frame);\n    frame = null;\n    watchForList();\n  }\n  function cleanup() {\n    disposed = true;\n    listObserver?.disconnect();\n    loadObserver?.disconnect();\n    if (frame !== null) cancelAnimationFrame(frame);\n    document.removeEventListener('shopify:section:load', handleSectionLoad);\n  }\n\n  window[KEY] = { cleanup };\n  document.addEventListener('shopify:section:load', handleSectionLoad);\n  if (document.body) watchForList();\n  else document.addEventListener('DOMContentLoaded', watchForList, { once: true });\n})();\n\n</script>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "regime_steps_3kJibi",
+    "cl_routine_GqHKQJ",
+    "rich_text_trgBAc",
+    "1796806547bb7aa392",
+    "1725440000dbba4c0d",
+    "related-products",
+    "1725375417ea1f4d2f",
+    "custom_liquid_9RgfFT",
+    "newsletter_VckrPM",
+    "custom_liquid_cnCFVg"
+  ]
+}
